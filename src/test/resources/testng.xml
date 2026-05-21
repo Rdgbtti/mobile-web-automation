@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Google to G1 Navigation Suite" parallel="false" verbose="2">
+
+    <!-- ================================================================== -->
+    <!-- LISTENERS - Configuração de Relatórios e Logs -->
+    <!-- ================================================================== -->
+    <listeners>
+        <listener class-name="com.mobile.automation.listeners.TestListener" />
+        <listener class-name="com.mobile.automation.listeners.RetryListener" />
+        <listener class-name="com.mobile.automation.listeners.ReportListener" />
+    </listeners>
+
+    <!-- ================================================================== -->
+    <!-- TESTS - Suite de testes -->
+    <!-- ================================================================== -->
+    <test name="Google to G1 Navigation Tests" verbose="2">
+        <classes>
+            <class name="com.web.test.tests.GoogleG1NavigationTest">
+                <methods>
+                    <!-- Teste principal - fluxo completo -->
+                    <include name="testGoogleToG1Navigation" />
+
+                    <!-- Testes validação -->
+                    <include name="testG1LogoVisibility" />
+                    <include name="testG1DirectPageLoad" />
+                    <include name="testG1MultipleValidations" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
+
